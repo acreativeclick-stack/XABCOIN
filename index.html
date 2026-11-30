@@ -46,6 +46,8 @@ body.intro nav{opacity:0;transform:translateY(-100%);pointer-events:none}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.09)}}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.8),rgba(5,7,13,.2) 50%,rgba(5,7,13,0));pointer-events:none;opacity:0;transition:opacity .6s}
 #hero.show .shade{opacity:1}
+@media (max-aspect-ratio:5/4){#hero .stage h1{font-size:min(12vw,5.8vh,72px)}}
+@media (max-aspect-ratio:5/4) and (max-height:700px){#hero .stage .lede{font-size:14px;line-height:1.45}}
 @media (max-aspect-ratio:5/4){#hero .tag{display:none}#hero .actions{bottom:18px;right:max(4vw,16px);flex-wrap:nowrap;gap:10px}#hero .actions .cut{flex:1;justify-content:space-between;padding:12px 14px;font-size:14px;white-space:nowrap}}
 @media (max-aspect-ratio:5/4){#hero .shade{background:linear-gradient(180deg,rgba(5,7,13,.9) 0%,rgba(5,7,13,.5) 40%,rgba(5,7,13,0) 62%)}}
 #hero .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);pointer-events:none}
@@ -271,7 +273,7 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const near=i=>{if(ok[i])return i;for(let d=1;d<N;d++){if(i-d>=0&&ok[i-d])return i-d;if(i+d<N&&ok[i+d])return i+d}return -1};
 const draw=(i,p)=>{const k=near(i);if(k<0)return;const im=imgs[k],ar=im.naturalWidth/im.naturalHeight;let dw,dh,dx,dy;
  if(W/H>5/4){const top=56,bh=H-top;dw=Math.max(W,bh*ar);dh=dw/ar;dx=(W-dw)*.5;dy=top+(bh-dh)*.6}
- else{dh=H*(.64-.24*ease(p));dw=dh*ar;const fx=.5+.24*ease(p);dx=W*.5-dw*fx;dy=(H-dh)*(.55+.45*ease(p))}
+ else{dh=H*(.64-.24*ease(p));dw=dh*ar;if(dw<W){dw=W;dh=dw/ar}const fx=.5+.24*ease(p);dx=Math.min(0,Math.max(W-dw,W*.5-dw*fx));dy=(H-dh)*(.55+.45*ease(p))}
  g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#05070D';g.fillRect(0,0,W,H);g.drawImage(im,dx,dy,dw,dh);
  if(!(W/H>5/4)){const gr=g.createLinearGradient(0,dy,0,dy+dh*.22);gr.addColorStop(0,'#05070D');gr.addColorStop(1,'rgba(5,7,13,0)');g.fillStyle=gr;g.fillRect(0,dy-1,W,dh*.22+1)}
  cur=k};
